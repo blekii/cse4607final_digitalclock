@@ -35,7 +35,8 @@ pico_sdk_init()
 
 # Add executable. Default name is the project name, version 0.1
 
-add_executable(digital_clock digital_clock.c )
+add_executable(digital_clock digital_clock.c rtc.c
+    weather.c)
 
 pico_set_program_name(digital_clock "digital_clock")
 pico_set_program_version(digital_clock "0.1")
@@ -56,7 +57,9 @@ target_include_directories(digital_clock PRIVATE
 # Add any user requested libraries
 target_link_libraries(digital_clock 
         hardware_i2c
-        
+        pico_stdlib
+        pico_cyw43_arch_lwip_threadsafe_background
+        pico_lwip_http
         )
 
 pico_add_extra_outputs(digital_clock)
