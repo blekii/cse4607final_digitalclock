@@ -35,8 +35,7 @@ pico_sdk_init()
 
 # Add executable. Default name is the project name, version 0.1
 
-add_executable(digital_clock digital_clock.c rtc.c
-    weather.c)
+add_executable(digital_clock digital_clock.c rtc.c clock_display.c weather.c)
 
 pico_set_program_name(digital_clock "digital_clock")
 pico_set_program_version(digital_clock "0.1")
@@ -45,19 +44,16 @@ pico_set_program_version(digital_clock "0.1")
 pico_enable_stdio_uart(digital_clock 0)
 pico_enable_stdio_usb(digital_clock 1)
 
-# Add the standard library to the build
-target_link_libraries(digital_clock
-        pico_stdlib)
-
-# Add the standard include files to the build
+# local headers include the lwip settings and optional wifi config
 target_include_directories(digital_clock PRIVATE
         ${CMAKE_CURRENT_LIST_DIR}
 )
 
-# Add any user requested libraries
-target_link_libraries(digital_clock 
-        hardware_i2c
+# pico libraries for the board, oled, rtc, and weather requests
+target_link_libraries(digital_clock
         pico_stdlib
+        hardware_i2c
+        pico_aon_timer
         pico_cyw43_arch_lwip_threadsafe_background
         pico_lwip_http
         )
