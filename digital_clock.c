@@ -318,11 +318,13 @@ int main(void) {
             }
             needs_redraw = true;
         } else {
+            // time button changes hours
             if (time_event == BUTTON_TAP) {
                 if (editing_time) edited_time.hour = (edited_time.hour + 1) % 24;
                 else use_12_hour = !use_12_hour;
                 needs_redraw = true;
             }
+            // temp button changes minutes
             if (temp_event == BUTTON_TAP) {
                 if (editing_time) edited_time.minute = (edited_time.minute + 1) % 60;
                 else use_fahrenheit = !use_fahrenheit;

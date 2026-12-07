@@ -8,12 +8,12 @@
 
 // wifi config and api
 #if __has_include("wifi_config.h")
-#include "wifi_config.h"
+#include "wifi_config.h" // testing at home
 #else
 #define LOCAL_WIFI_SSID ""
 #define LOCAL_WIFI_PASSWORD ""
 #endif
-#define WIFI_SSID       "wustl-2.0"
+#define WIFI_SSID       "wustl-guest-2.0" // for demo
 #define WIFI_PASSWORD    NULL
 #define WEATHER_HOST    "api.open-meteo.com"
 #define WEATHER_PATH    "/v1/forecast?latitude=" WEATHER_LATITUDE "&longitude=" WEATHER_LONGITUDE \
@@ -47,6 +47,8 @@ static int join_wifi(void) {
         auth = CYW43_AUTH_WPA2_AES_PSK;
     }
     return cyw43_arch_wifi_connect_async(ssid, password, auth);
+    // cyw43_arch_wifi_connect_async
+    // int cyw43_arch_wifi_connect_async (const char * ssid, const char * pw, uint32_t auth)
 }
 
 // read a number after a named field in the weather response
@@ -133,7 +135,7 @@ bool weather_init(void) {
         return false;
     }
     wifi_started = true;
-    cyw43_arch_enable_sta_mode();
+    cyw43_arch_enable_sta_mode();   // sta vs ap, station point allows US to connect to ROUTERS (ap for vice versa)
 
     // let the clock start even when the wifi network is unavailable
     return join_wifi() == 0;

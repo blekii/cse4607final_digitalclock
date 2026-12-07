@@ -3,7 +3,7 @@
 
 #include <stdbool.h>
 
-// update all three together when changing the weather location
+// location, city, and coordinates for the weather api
 #define WEATHER_CITY "St. Louis"
 #define WEATHER_LATITUDE "38.62"
 #define WEATHER_LONGITUDE "-90.19"

@@ -3,6 +3,7 @@
 
 // read date and time from the pico's built-in timer
 bool rtc_read_time(struct clock_time *t) {
+    // use calendar in case we need date too eventually
     struct tm calendar;
     // check if timer is running
     if (!aon_timer_is_running()) return false;
